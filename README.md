@@ -137,4 +137,4 @@ proyectoalejandriaa@gmail.com · [proyectoalejandria.org](https://proyectoalejan
 
 ## Licencia
 
-Este software es libre: puedes usarlo, estudiarlo, modificarlo y compartirlo bajo los términos de la Licencia Pública General de GNU, versión 3 (GPL-3.0). Si distribuyes una versión modificada, debes compartir también su código bajo la misma licencia. Consulta el archivo LICENSE. © 2026 Proyecto Alejandría.
+Este software es libre: puedes usarlo, estudiarlo, modificarlo y compartirlo bajo los términos de la Licencia Pública General de GNU, versión 3 o cualquier versión posterior (GPL-3.0-or-later). Si distribuyes una versión modificada, debes compartir también su código bajo la misma licencia. Consulta el archivo LICENSE. © 2026 Proyecto Alejandría.

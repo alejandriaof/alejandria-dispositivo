@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """MP3: el formato final de cada grabación.
 
 Mientras se graba, el audio va a un archivo sin pérdida (<id>.flac): si se va la

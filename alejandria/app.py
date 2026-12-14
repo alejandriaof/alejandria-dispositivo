@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Servidor local de la interfaz táctil (solo escucha en 127.0.0.1).
 
 Chromium en modo kiosco abre http://localhost:8080 en la pantalla de 800×480.

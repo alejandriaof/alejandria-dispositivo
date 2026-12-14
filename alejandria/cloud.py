@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Conexión con el servidor de Alejandría (Supabase): vinculación, credencial y subida reanudable.
 
 Servidor:   una sola Edge Function, {supabase_url}/functions/v1/alejandria, que recibe

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """MIDI: graba lo que tocas en un teclado USB (p. ej. el KSR) y lo convierte en audio.
 
 Un teclado que solo manda MIDI por USB no produce audio: manda notas (qué tecla,

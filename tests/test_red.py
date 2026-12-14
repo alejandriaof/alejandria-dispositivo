@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Pruebas de la red (wifi con nmcli, IP para FileZilla) sin tocar la red real.
 
     python3 tests/test_red.py

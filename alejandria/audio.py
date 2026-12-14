@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Audio: detecta la interfaz USB, mide el nivel y graba (FLAC temporal → MP3 al detener, ver mp3.py).
 
 - Revisa cada 2 s qué tarjetas de captura hay (arecord -l). Si conectas o

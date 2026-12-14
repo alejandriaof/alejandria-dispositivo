@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Red del dispositivo: wifi (NetworkManager / nmcli) y datos para entrar por FileZilla.
 
 Redes de casa (WPA2/WPA3 con contraseña) y redes de escuelas o instituciones (WPA2/WPA3-Enterprise,

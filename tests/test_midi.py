@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Pruebas de la grabación por teclado MIDI, sin teclado ni FluidSynth reales.
 
 El teclado se simula con un FIFO que hace de /dev/snd/midiC1D0.

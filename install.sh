@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Instalación de Dispositivo Alejandría en Raspberry Pi OS 64 bits con escritorio (Trixie o Bookworm)
 # Uso:  sudo ./install.sh
 set -euo pipefail

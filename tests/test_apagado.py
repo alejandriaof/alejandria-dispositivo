@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Apagado desde la pantalla (sin apagar nada de verdad).
 
     python3 tests/test_apagado.py

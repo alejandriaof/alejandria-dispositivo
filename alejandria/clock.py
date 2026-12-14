@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Reloj del dispositivo.
 
 La Raspberry no siempre sabe la hora: sin internet (y sin batería en el RTC) puede

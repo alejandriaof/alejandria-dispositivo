@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Configuración del dispositivo Alejandría.
 
 Se lee de /etc/alejandria/config.json (o de la variable ALEJANDRIA_CONFIG).

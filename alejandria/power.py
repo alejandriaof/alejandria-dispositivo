@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Apagado seguro desde la pantalla.
 
 Desconectar la Raspberry de golpe puede dañar la tarjeta SD. Antes de apagar:

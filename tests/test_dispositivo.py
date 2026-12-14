@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Pruebas del software del dispositivo sin hardware ni internet reales.
 
 Simula: la interfaz USB (sounddevice/soundfile falsos), el wifi que va y viene,

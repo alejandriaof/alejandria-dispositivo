@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Almacenamiento local de grabaciones.
 
 Cada grabación en DATA_DIR/grabaciones:

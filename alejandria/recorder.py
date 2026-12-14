@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Une las dos fuentes de grabación con la misma interfaz que usan app.py y sync.py.
 
 - audio: interfaz de audio USB (micrófono, línea, salida de audífonos del piano)

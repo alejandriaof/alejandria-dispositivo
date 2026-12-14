@@ -1,0 +1,17 @@
+[Unit]
+Description=Dispositivo Alejandría (grabación y sincronización)
+After=network.target sound.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+Group=audio
+WorkingDirectory=/opt/alejandria
+ExecStart=/opt/alejandria/venv/bin/python -m alejandria
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+Environment=ALEJANDRIA_CONFIG=/etc/alejandria/config.json
+
+[Install]
+WantedBy=multi-user.target

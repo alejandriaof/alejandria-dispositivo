@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=800, height=480, initial-scale=1, user-scalable=no">
+  <title>Dispositivo Alejandría</title>
+  <link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="bar">
+    <div class="bar__left">
+    <button class="back" id="btn-nav-back" type="button" hidden>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M15 6H1M1 6L6 1M1 6L6 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Regresar</span>
+    </button>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 47 40" fill="none" aria-hidden="true"><path d="M5.92813 38.1011C9.21848 39.1308 12.7965 37.4141 13.8791 34.2874L22.4786 9.45579C23.5612 6.32905 21.7552 2.92878 18.4648 1.8991C15.1745 0.869433 11.5965 2.58608 10.5139 5.71282L1.91434 30.5444C0.831735 33.6712 2.63777 37.0714 5.92813 38.1011ZM40.939 37.8559C44.1851 36.7067 45.8498 33.242 44.6413 30.1577L35.0323 5.66252C33.8221 2.57822 30.176 0.995204 26.9316 2.14592C23.6855 3.29507 22.0207 6.75979 23.2293 9.84409L32.8382 34.3393C34.0485 37.4236 37.6946 39.0066 40.939 37.8559ZM14.3608 32.1604C14.7013 24.4151 15.04 16.6698 15.3804 8.92442C15.4485 8.41352 15.8877 5.45969 18.5976 3.72733C20.3049 2.63635 22.1688 2.60648 22.7272 2.60648C25.18 2.60491 26.8975 3.70532 27.5001 4.13606C29.347 5.45498 30.0551 7.15119 30.2883 7.80515C30.6645 15.3131 31.039 22.8211 31.4152 30.329L22.8344 8.16199L14.3608 32.1636V32.1604Z"/></svg>
+      <span>ALEJANDRÍA</span>
+    </div>
+    </div>
+    <div class="status">
+      <span class="pill" id="st-sync">—</span>
+      <button class="pill pill--btn pill--wifi" id="st-wifi" type="button"><svg class="wifi-ico" width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 4.2a8.6 8.6 0 0 1 12 0M3.2 6.6a5.4 5.4 0 0 1 7.6 0M5.4 9a2.2 2.2 0 0 1 3.2 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span id="st-wifi-txt">Sin wifi</span></button>
+      <button class="pill pill--btn profile-chip" id="btn-profile" type="button" hidden>
+        <img class="avatar avatar--s" id="profile-img" alt="" hidden><span id="profile-user">@usuario</span>
+      </button>
+      <button class="pill pill--btn" id="btn-account" type="button">Cuenta</button>
+      <button class="power" id="btn-power" type="button" aria-label="Apagar">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 1.8v6.4M5.2 4.1a6.2 6.2 0 1 0 7.6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. Sin vincular -->
+  <section class="view" id="view-link">
+    <p class="eyebrow">Paso 1 · Iniciar sesión</p>
+    <h1>Vincula este dispositivo</h1>
+    <p class="lead">Conéctalo a tu cuenta de Alejandría para que tus grabaciones suban solas a la web. Puedes grabar desde ahora: lo que grabes se subirá al vincular.</p>
+    <div class="row">
+      <button class="btn btn--primary" id="btn-pair" type="button">Iniciar sesión</button>
+      <button class="btn btn--ghost" id="btn-skip" type="button">Grabar sin vincular</button>
+    </div>
+  </section>
+
+  <!-- 1b. Código de vinculación -->
+  <section class="view" id="view-code">
+    <figure class="qr" id="pair-qr-box" hidden>
+      <img id="pair-qr" alt="Código QR para vincular este dispositivo">
+      <figcaption>Escanéalo con tu celular</figcaption>
+    </figure>
+    <p class="eyebrow">Iniciar sesión</p>
+    <p class="lead">Escanea el QR con tu celular, o entra a<br><strong id="pair-url">alejandria.web.app/vincular</strong><br>y escribe este código:</p>
+    <div class="code" id="pair-code">— — — — — —</div>
+    <p class="muted" id="pair-expire">El código vence en 10:00</p>
+    <div class="row"><button class="btn btn--ghost" id="btn-pair-cancel" type="button">Cancelar</button></div>
+  </section>
+
+  <!-- 1c. Vinculado: bienvenida -->
+  <section class="view view--welcome" id="view-welcome">
+    <img class="avatar avatar--l" id="welcome-img" alt="" hidden>
+    <div>
+      <p class="eyebrow">Dispositivo vinculado</p>
+      <h1 id="welcome-hello">¡Hola!</h1>
+      <p class="label" id="welcome-user"></p>
+      <p class="lead">Lo que grabes llegará a tus borradores en la web, con la cédula de tu calendario «Alejandría».</p>
+      <div class="row"><button class="btn btn--primary" id="btn-welcome" type="button">Empezar</button></div>
+    </div>
+  </section>
+
+  <!-- 2. Principal: grabar -->
+  <section class="view" id="view-main">
+    <div class="input" id="input-box">
+      <span class="dot" id="input-dot"></span>
+      <div>
+        <p class="eyebrow" id="input-label">Entrada de audio</p>
+        <p class="input__name" id="input-name">Conecta una interfaz de audio USB</p>
+      </div>
+      <button class="pill pill--btn input__switch" id="btn-source" type="button" hidden>Usar MIDI</button>
+    </div>
+
+    <div class="meter" aria-hidden="true"><div class="meter__fill" id="meter"></div><div class="meter__mark"></div></div>
+    <p class="muted meter__label" id="signal-label">Sin señal</p>
+
+    <div class="timer" id="timer">00:00:00</div>
+
+    <div class="row row--main">
+      <button class="rec" id="btn-rec" type="button" disabled>
+        <span class="rec__icon"></span><span class="rec__text">Grabar</span>
+      </button>
+      <button class="btn btn--ghost btn--tall" id="btn-list" type="button">Grabaciones</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+
+  <!-- 2b. Principal con teclado MIDI: «Cinta» (midi-visual.js) -->
+  <section class="view view--midi" id="view-midi">
+    <canvas id="midi-canvas" aria-hidden="true"></canvas>
+    <div class="mv-top">
+      <div class="mv-id">
+        <p class="eyebrow" id="mv-label">Teclado MIDI · Piano</p>
+        <p class="mv-name" id="mv-name">—</p>
+      </div>
+      <span class="pill mv-pedal" id="mv-pedal" hidden>Pedal</span>
+      <button class="pill pill--btn" id="btn-source-midi" type="button" hidden>Usar audio</button>
+      <div class="mv-time">
+        <div class="mv-timer" id="mv-timer">00:00:00</div>
+        <p class="muted" id="mv-notes">Listo para grabar</p>
+      </div>
+    </div>
+    <div class="row mv-row">
+      <button class="rec mv-rec" id="btn-rec-midi" type="button">
+        <span class="rec__icon"></span><span class="rec__text">Grabar</span>
+      </button>
+      <button class="btn btn--ghost mv-list" id="btn-list-midi" type="button">Grabaciones</button>
+    </div>
+    <p class="toast mv-toast" id="toast-midi" role="status"></p>
+  </section>
+
+  <!-- 3. Grabaciones -->
+  <section class="view" id="view-list">
+    <div class="list-head">
+      <h2>Grabaciones</h2>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <!-- 3b. Red: wifi + IP para FileZilla -->
+  <section class="view view--red" id="view-red">
+    <div class="red-col red-col--ip">
+      <p class="eyebrow">Red</p>
+      <h2>Wi‑Fi e IP</h2>
+      <div class="red-actual">
+        <p class="label">Conectado a</p>
+        <p class="red-actual__ssid" id="red-ssid">Sin wifi</p>
+      </div>
+      <div class="ip-card">
+        <p class="label">IP del dispositivo</p>
+        <p class="ip-card__ip" id="red-ip">—</p>
+        <dl class="ip-card__datos">
+          <div><dt>Protocolo</dt><dd>SFTP</dd></div>
+          <div><dt>Puerto</dt><dd>22</dd></div>
+          <div><dt>Usuario</dt><dd id="red-user">—</dd></div>
+          <div><dt>Nombre</dt><dd id="red-host">—</dd></div>
+        </dl>
+        <p class="muted ip-card__nota">En FileZilla usa estos datos y la contraseña de la Raspberry. Tus audios están en la carpeta <strong>Grabaciones</strong>, que aparece al conectarte (<span id="red-dir">/var/lib/alejandria/grabaciones</span>).</p>
+      </div>
+    </div>
+    <div class="red-col red-col--lista">
+      <div class="red-head">
+        <p class="label">Redes disponibles</p>
+        <button class="pill pill--btn" id="btn-red-buscar" type="button">Buscar de nuevo</button>
+      </div>
+      <ul class="redes" id="redes"><li class="empty">Buscando redes…</li></ul>
+      <p class="toast" id="toast-red" role="status"></p>
+    </div>
+  </section>
+
+  <!-- 3c. Contraseña del wifi (teclado en pantalla) -->
+  <section class="view view--clave" id="view-clave">
+    <div class="clave-head">
+      <div class="clave-head__txt">
+        <p class="eyebrow" id="clave-eyebrow">Contraseña del wifi</p>
+        <p class="clave-red" id="clave-ssid">—</p>
+      </div>
+      <button class="btn btn--ghost btn--s" id="btn-clave-cancelar" type="button">Cancelar</button>
+      <button class="btn btn--primary btn--s" id="btn-clave-conectar" type="button" disabled>Conectar</button>
+    </div>
+    <!-- Redes de escuela o institución (802.1X): usuario + contraseña -->
+    <div class="clave-campo campo-usuario" id="campo-usuario" role="button" tabindex="0" aria-label="Usuario">
+      <span class="clave-etq">Usuario</span>
+      <span class="clave-valor" id="usuario-valor"></span><span class="cursor-txt" aria-hidden="true"></span>
+    </div>
+    <div class="clave-campo campo-clave is-activo" id="campo-clave" role="button" tabindex="0" aria-label="Contraseña">
+      <span class="clave-etq">Contraseña</span>
+      <span class="clave-valor" id="clave-valor"></span><span class="cursor-txt" aria-hidden="true"></span>
+      <button class="clave-ver" id="btn-clave-ver" type="button">Mostrar</button>
+    </div>
+    <div class="clave-pie">
+      <p class="clave-estado" id="clave-estado" role="status"></p>
+      <button class="link-btn" id="btn-clave-empresa" type="button">¿Tu red pide usuario?</button>
+    </div>
+    <div class="teclado" id="teclado" aria-label="Teclado"></div>
+  </section>
+
+  <!-- 4. Cuenta -->
+  <div class="modal" id="modal-account" hidden>
+    <div class="modal__box">
+      <p class="eyebrow">Cuenta</p>
+      <div class="account-profile" id="account-profile" hidden>
+        <img class="avatar avatar--m" id="account-img" alt="" hidden>
+        <div><p class="lead" id="account-name"></p><p class="label" id="account-user"></p></div>
+      </div>
+      <p class="lead" id="account-text">Este dispositivo no está vinculado.</p>
+      <p class="muted" id="account-device"></p>
+      <p class="muted account-ip">IP del dispositivo: <strong id="account-ip">—</strong> <button class="link-btn" id="btn-account-red" type="button">Red e IP</button></p>
+      <div class="row">
+        <button class="btn btn--danger" id="btn-unlink" type="button">Cerrar sesión</button>
+        <button class="btn btn--primary" id="btn-login" type="button">Iniciar sesión</button>
+        <button class="btn btn--ghost" id="btn-close" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Apagar -->
+  <div class="modal" id="modal-power" hidden>
+    <div class="modal__box">
+      <p class="eyebrow">Apagar</p>
+      <p class="lead">¿Apagar el dispositivo?</p>
+      <p class="muted" id="power-text">Tus grabaciones están guardadas en el dispositivo.</p>
+      <div class="row">
+        <button class="btn btn--danger" id="btn-power-off" type="button">Apagar</button>
+        <button class="btn btn--ghost" id="btn-power-cancel" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="off" id="screen-off" hidden>
+    <svg class="off__mark" viewBox="0 0 47 40" fill="none" aria-hidden="true"><path d="M5.92813 38.1011C9.21848 39.1308 12.7965 37.4141 13.8791 34.2874L22.4786 9.45579C23.5612 6.32905 21.7552 2.92878 18.4648 1.8991C15.1745 0.869433 11.5965 2.58608 10.5139 5.71282L1.91434 30.5444C0.831735 33.6712 2.63777 37.0714 5.92813 38.1011ZM40.939 37.8559C44.1851 36.7067 45.8498 33.242 44.6413 30.1577L35.0323 5.66252C33.8221 2.57822 30.176 0.995204 26.9316 2.14592C23.6855 3.29507 22.0207 6.75979 23.2293 9.84409L32.8382 34.3393C34.0485 37.4236 37.6946 39.0066 40.939 37.8559ZM14.3608 32.1604C14.7013 24.4151 15.04 16.6698 15.3804 8.92442C15.4485 8.41352 15.8877 5.45969 18.5976 3.72733C20.3049 2.63635 22.1688 2.60648 22.7272 2.60648C25.18 2.60491 26.8975 3.70532 27.5001 4.13606C29.347 5.45498 30.0551 7.15119 30.2883 7.80515C30.6645 15.3131 31.039 22.8211 31.4152 30.329L22.8344 8.16199L14.3608 32.1636V32.1604Z"/></svg>
+    <h1>Apagando…</h1>
+    <p class="lead">Espera a que la pantalla se apague y la luz verde de la Raspberry deje de parpadear. Después ya puedes desconectarla.</p>
+    <p class="muted">Para volver a encenderla, presiona su botón de encendido o conecta de nuevo el cable.</p>
+  </div>
+
+  <script src="/ui/midi-visual.js"></script>
+  <script src="/ui/teclado.js"></script>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

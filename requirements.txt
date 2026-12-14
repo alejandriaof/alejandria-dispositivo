@@ -1,0 +1,2 @@
+# El resto (flask, numpy, soundfile, requests) se instala con apt en install.sh
+sounddevice>=0.4.6

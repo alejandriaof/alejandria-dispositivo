@@ -1,0 +1,3 @@
+
+# alejandria-kiosk: abre la interfaz de Alejandría a pantalla completa al iniciar
+sh -c 'B=$(command -v chromium || command -v chromium-browser); until curl -s http://127.0.0.1:8080/api/state >/dev/null; do sleep 1; done; "$B" --kiosk --noerrdialogs --disable-infobars --disable-pinch --overscroll-history-navigation=0 --password-store=basic --app=http://127.0.0.1:8080' &

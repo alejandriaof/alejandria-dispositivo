@@ -1,0 +1,11 @@
+# Finales de línea LF en todos los archivos de texto, también en Windows
+* text=auto eol=lf
+
+*.sh      text eol=lf
+*.py      text eol=lf
+*.service text eol=lf
+*.json    text eol=lf
+*.js      text eol=lf
+*.css     text eol=lf
+*.html    text eol=lf
+*.md      text eol=lf
